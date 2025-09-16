@@ -3,6 +3,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { Pool } = require('pg');
 const cors = require('cors');
+const { insertDefaults } = require('./insertDefaults');
 require('dotenv').config();
 
 const app = express();
@@ -53,6 +54,8 @@ async function initDB() {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
+
+    await insertDefaults();
 
     console.log('Database initialized successfully');
   } catch (err) {
